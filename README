@@ -1,0 +1,43 @@
+**RAG NOTICIAS TECH**
+
+Este repositorio implementa un sistema RAG que procesa documentos PDF con noticias, genera chunks optimizados, los indexa en Qdrant y permite hacer consultas mediante una API basada en FastAPI.
+
+Guía de uso
+1. Crear entorno virtual y activalo
+Antes de comenzar, crea un entorno virtual para mantener las dependencias aisladas:
+python -m venv venv
+venv\Scripts\activate
+
+2. Instalar dependencias
+Instala los paquetes necesarios que encontrarás en requirements.txt:
+pip install -r requirements.txt
+
+3. Levantar la aplicación con Docker
+Asegúrate de tener Docker y Docker Compose instalados.
+Inicializa el contenedor ejecutando:
+docker compose up --build
+
+4. Sustituir el documento PDF con tus datos
+Si deseas usar tus propios datos:
+Ve a la carpeta data/.
+Elimina los chunks antiguos en data/optimized_chunks/ (puedes borrar todos los .txt dentro).
+
+5. Crear los nuevos chunks del documento
+Entra en la carpeta src/scripts/.
+Ejecuta el script de preprocesamiento:
+
+python preprocessing.py
+
+Esto leerá el PDF y generará nuevos chunks optimizados en data/optimized_chunks/.
+
+6. Crear el índice en Qdrant
+Una vez generados los chunks, ejecuta el siguiente script para crear el índice:
+
+python create_index.py
+
+Esto conectará con Qdrant y almacenará los embeddings de cada chunk en la base vectorial.
+
+7. Ejecutar la aplicación
+Finalmente, para usar la aplicación y acceder a la API, ejecuta:
+
+python src/main.py
